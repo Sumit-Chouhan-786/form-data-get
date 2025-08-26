@@ -154,29 +154,34 @@
       </div>
 
       <!-- Yoga Certificate Level -->
-      <div class="mb-3">
-        <label for="certificate" class="form-label">Yoga Certificate Level *</label>
-        <select id="certificate" name="certificate" class="form-select" required>
-          <option value="">Select Level...</option>
-          <option>A</option>
-          <option>B</option>
-          <option>C</option>
-        </select>
-      </div>
+     <!-- Yoga Certificate Level -->
+<div class="mb-3">
+  <label for="certificate" class="form-label">Yoga Certificate Level *</label>
+  <select id="certificate" name="certificate" class="form-select" required>
+    <option value="">Select Level...</option>
+    <option>Level -1 Yoga Protocol Instructor</option>
+    <option>Level -2 Yoga Wellness Instructor</option>
+    <option>Level -3 Yoga Teacher And Evaluator</option>
+    <option>Level -4 Yoga Master</option>
+    <option>Level -5 Assistant Yoga Therapist</option>
+    <option>Level -6 Yoga Therapist</option>
+  </select>
+</div>
+
 
       <!-- Passport Photo -->
-      <div class="mb-3">
-        <label for="passport" class="form-label">Passport Photo (Max 30KB) *</label>
-        <input type="file" class="form-control" id="passport" name="passport" accept="image/*" required>
-        <img id="passportPreview" class="preview-img d-none" />
-      </div>
+<div class="mb-3">
+  <label for="passport" class="form-label">Passport Photo (Max 15KB) *</label>
+  <input type="file" class="form-control" id="passport" name="passport" accept="image/*" required>
+  <img id="passportPreview" class="preview-img d-none" />
+</div>
 
-      <!-- Identity Proof -->
-      <div class="mb-3">
-        <label for="idproof" class="form-label">Identity Proof (Max 30KB) *</label>
-        <input type="file" class="form-control" id="idproof" name="idproof" accept="image/*,.pdf" required>
-        <img id="idproofPreview" class="preview-img d-none" />
-      </div>
+<!-- Identity Proof -->
+<div class="mb-3">
+  <label for="idproof" class="form-label">Identity Proof (50KB - 500KB) *</label>
+  <input type="file" class="form-control" id="idproof" name="idproof" accept="image/*,.pdf" required>
+  <img id="idproofPreview" class="preview-img d-none" />
+</div>
 
       <!-- Submit -->
       <button type="submit" class="btn btn-primary w-100">Submit Form</button>
@@ -187,13 +192,28 @@
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-  // File size validation (30KB max)
-  function validateFileSize(input) {
+  // Passport photo validation (0 - 15KB)
+  function validatePassport(input) {
     const file = input.files[0];
-    if (file && file.size > 30 * 1024) { // 30KB
-      alert("File size must be less than 30KB.");
-      input.value = ""; // reset file
-      return false;
+    if (file) {
+      if (file.size > 15 * 1024) {
+        alert("Passport photo must be less than 15KB.");
+        input.value = "";
+        return false;
+      }
+    }
+    return true;
+  }
+
+  // Identity proof validation (50KB - 500KB)
+  function validateIdProof(input) {
+    const file = input.files[0];
+    if (file) {
+      if (file.size < 50 * 1024 || file.size > 500 * 1024) {
+        alert("Identity proof must be between 50KB and 500KB.");
+        input.value = "";
+        return false;
+      }
     }
     return true;
   }
