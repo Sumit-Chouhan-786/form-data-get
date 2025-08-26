@@ -154,7 +154,6 @@
       </div>
 
       <!-- Yoga Certificate Level -->
-     <!-- Yoga Certificate Level -->
 <div class="mb-3">
   <label for="certificate" class="form-label">Yoga Certificate Level *</label>
   <select id="certificate" name="certificate" class="form-select" required>
@@ -171,7 +170,7 @@
 
       <!-- Passport Photo -->
 <div class="mb-3">
-  <label for="passport" class="form-label">Passport Photo (Max 15KB) *</label>
+  <label for="passport" class="form-label">Passport Size Photo (15KB - 50KB) *</label>
   <input type="file" class="form-control" id="passport" name="passport" accept="image/*" required>
   <img id="passportPreview" class="preview-img d-none" />
 </div>
@@ -192,18 +191,18 @@
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-  // Passport photo validation (0 - 15KB)
-  function validatePassport(input) {
-    const file = input.files[0];
-    if (file) {
-      if (file.size > 15 * 1024) {
-        alert("Passport photo must be less than 15KB.");
-        input.value = "";
-        return false;
-      }
+  // Passport photo validation (15KB - 50KB)
+function validatePassport(input) {
+  const file = input.files[0];
+  if (file) {
+    if (file.size < 15 * 1024 || file.size > 50 * 1024) {
+      alert("Passport photo size must be between 15KB and 50KB.");
+      input.value = "";
+      return false;
     }
-    return true;
   }
+  return true;
+}
 
   // Identity proof validation (50KB - 500KB)
   function validateIdProof(input) {
